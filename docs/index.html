@@ -3,25 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="Receipts turns local coding-agent sessions into a daily, printable receipt in your Mac menu bar.">
   <meta property="og:title" content="Receipts for Mac">
-  <meta property="og:description" content="Your coding day, on a receipt.">
+  <meta property="og:description" content="Your AI coding day, on a receipt.">
   <meta property="og:image" content="https://tommyent.github.io/receipts/screenshots/day-receipt.jpg">
   <title>Receipts for Mac</title>
+  <link rel="icon" type="image/png" href="./brand/folded-r.png">
   <link rel="stylesheet" href="./landing.css">
+  <script src="./landing.js" defer></script>
 </head>
 <body>
   <header class="mast">
-    <span class="wordmark">Receipts</span>
+    <span class="wordmark"><img src="./brand/folded-r.png" alt="" width="34" height="34">Receipts</span>
     <nav aria-label="Project links">
+      <select aria-label="Page appearance" id="appearance" hidden>
+        <option value="auto">Auto theme</option>
+        <option value="light">Light theme</option>
+        <option value="dark">Dark theme</option>
+      </select>
       <a href="https://github.com/tommyent/receipts/tree/main/docs">Docs</a>
       <a href="https://github.com/tommyent/receipts">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main>
     <div class="intro">
-      <h1>Your coding day,<br>on <em>a receipt.</em></h1>
+      <h1>Your AI coding day,<br> on <em>a receipt.</em></h1>
       <p>A Mac menu bar app that turns your local Claude Code, Codex, Grok, and Antigravity sessions into a daily log, grouped by project.</p>
       <p>Copy your tasks, save a PDF, or print the day.</p>
       <div class="download">
@@ -31,15 +38,22 @@
       <small>macOS 26 or later · Apple silicon &amp; Intel</small>
     </div>
     <figure>
-      <a class="preview" href="./screenshots/day-receipt.jpg" aria-label="View the full-size demo receipt">
-        <span class="paper"><img src="./screenshots/day-receipt.jpg" alt="A demo receipt groups coding sessions by project, then shows the daily session total and hourly activity." width="775" height="1365"></span>
+      <a class="preview" id="preview" href="./screenshots/receipt-light.png" aria-label="Enlarge the sample receipt">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./screenshots/receipt-dark.png">
+          <img src="./screenshots/receipt-light.png" alt="A demo receipt groups coding sessions by project, then shows the daily session total and hourly activity." width="856" height="1706">
+        </picture>
+        <span class="caption">Enlarge receipt <span aria-hidden="true">⤢</span></span>
       </a>
-      <figcaption><a href="./screenshots/day-receipt.jpg">Sample receipt <span aria-hidden="true">↗</span></a></figcaption>
     </figure>
   </main>
   <footer>
     <span>Receipts for Mac</span>
     <div><a href="https://github.com/tommyent/receipts/blob/main/docs/privacy.md">Privacy</a><a href="https://github.com/tommyent/receipts/blob/main/LICENSE">MIT license</a></div>
   </footer>
+  <dialog id="lightbox" aria-label="Full-size sample receipt">
+    <form method="dialog"><button autofocus aria-label="Close receipt preview">Close ×</button></form>
+    <img alt="Sample daily receipt with coding sessions, project names, and an hourly activity chart." width="856" height="1706">
+  </dialog>
 </body>
 </html>
