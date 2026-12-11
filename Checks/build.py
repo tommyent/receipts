@@ -43,10 +43,14 @@ assert info["CFBundleIconFile"] == info["CFBundleIconName"] == "AppIcon"
 assets = json.loads(subprocess.check_output(["xcrun", "assetutil", "--info", str(app / "Contents/Resources/Assets.car")]))
 stacks = [a for a in assets if a.get("AssetType") == "IconImageStack" and a.get("Name") == "AppIcon"]
 assert {a["Appearance"] for a in stacks} == {"NSAppearanceNameAqua", "NSAppearanceNameDarkAqua", "ISAppearanceTintable"}
-badge = next(a for a in assets if a.get("AssetType") == "IconGroup" and a.get("Appearance") == "NSAppearanceNameDarkAqua"
-             and any(l.get("Name") == "AppIcon_Assets/04-Badge" for l in a.get("Layers", [])))
-colour_name = badge["Layers"][0]["LayerGradientColorName"]
-colour = next(a["Color components"] for a in assets if a.get("AssetType") == "Color" and a["Name"] == colour_name)
-assert len(colour) == 4 and all(abs(actual - target) < 0.001 for actual, target in zip(colour, [246 / 255, 236 / 255, 217 / 255, 1]))
+groups = [a for a in assets if a.get("AssetType") == "IconGroup" and
+          any(layer.get("Name") == "AppIcon_Assets/Folded-R" for layer in a.get("Layers", []))]
+assert {group["Appearance"] for group in groups} == {stack["Appearance"] for stack in stacks}
+colors = {a["Name"]: a["Color components"] for a in assets if a.get("AssetType") == "Color"}
+for stack in stacks:
+    if stack["Appearance"] in {"NSAppearanceNameAqua", "NSAppearanceNameDarkAqua"}:
+        background = colors[stack["Layers"][0]["Name"]]
+        assert len(background) == 4 and all(abs(channel - 44 / 255) < 0.001 for channel in background[:3])
+        assert background[3] == 1
 subprocess.run(["codesign", "--verify", "--strict", str(app)], check=True)
-print("Bundle checks passed: safe rebuilds, current resources, layered app icon and warm-cream Dark badge.")
+print("Bundle checks passed: safe rebuilds, current resources and folded-paper app icon.")

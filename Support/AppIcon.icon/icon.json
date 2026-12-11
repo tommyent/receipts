@@ -1,104 +1,29 @@
 {
-  "fill": {
-    "automatic-gradient": "extended-srgb:0.20392,0.23529,0.27059,1.00000"
-  },
+  "fill-specializations": [
+    {
+      "value": { "solid": "extended-srgb:0.17255,0.17255,0.17255,1.00000" }
+    },
+    {
+      "appearance": "dark",
+      "value": { "solid": "extended-srgb:0.17255,0.17255,0.17255,1.00000" }
+    }
+  ],
   "groups": [
     {
-      "name": "04 — Stamp",
+      "name": "Folded paper",
       "layers": [
         {
-          "name": "Badge",
-          "image-name": "04-Badge.svg",
-          "glass": false,
-          "fill-specializations": [
-            {
-              "appearance": "dark",
-              "value": {
-                "solid": "extended-srgb:0.96471,0.92549,0.85098,1.00000"
-              }
-            },
-            {
-              "appearance": "tinted",
-              "value": "system-dark"
-            }
-          ]
+          "name": "Folded R",
+          "image-name": "Folded-R.png",
+          "glass": false
         }
       ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0
-      },
+      "shadow": { "kind": "neutral", "opacity": 0 },
       "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0
-      }
-    },
-    {
-      "name": "03 — Line items",
-      "layers": [
-        {
-          "name": "Line items",
-          "image-name": "03-Line-items.svg",
-          "glass": false,
-          "fill-specializations": [
-            {
-              "appearance": "tinted",
-              "value": "system-dark"
-            }
-          ]
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0
-      },
-      "specular": false,
-      "translucency": {
-        "enabled": false,
-        "value": 0
-      }
-    },
-    {
-      "name": "02 — Receipt",
-      "layers": [
-        {
-          "name": "Paper",
-          "image-name": "02-Paper.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "tinted",
-              "value": "system-light"
-            }
-          ]
-        },
-        {
-          "name": "Curl",
-          "image-name": "01-Curl.svg",
-          "glass": true,
-          "fill-specializations": [
-            {
-              "appearance": "tinted",
-              "value": "system-light"
-            }
-          ]
-        }
-      ],
-      "shadow": {
-        "kind": "neutral",
-        "opacity": 0.25
-      },
-      "specular": true,
-      "translucency": {
-        "enabled": true,
-        "value": 0.08
-      }
+      "translucency": { "enabled": false, "value": 0 }
     }
   ],
   "supported-platforms": {
-    "squares": [
-      "macOS"
-    ]
+    "squares": ["macOS"]
   }
 }

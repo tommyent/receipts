@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/brand/app-icon.png" alt="Receipts app icon" width="112" height="112"></p>
+<p align="center"><img src="docs/brand/app-icon.png" alt="Receipts icon, a folded paper R on charcoal" width="112" height="112"></p>
 
 <h1 align="center">Receipts</h1>
 

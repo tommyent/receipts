@@ -16,7 +16,7 @@ The dashboard leads with sessions, projects, files, input tokens, and output tok
 
 **Settings…** (⌘,) offers Auto, Light, and Dark appearance, plus a persistent Register sound toggle. Auto follows macOS. The bundled register.mp3 plays after a successful copy, PDF save, or print; cancelling produces no new sound. **Print day…** (⌘P) opens the native print dialog.
 
-Bundled SVGs identify each task's source: Claude Code, OpenAI for Codex, Gemini for Antigravity, and Grok. The original layered app icon lives in `Support/AppIcon.icon`: Charcoal & cream with a check badge, with a warm-cream badge in Dark. Xcode's asset compiler builds its macOS 26 light, dark and tinted appearances plus the standard-size fallback icon. The receipt outline menu bar icon is a template image that follows macOS appearance.
+Bundled SVGs identify each task's source: Claude Code, OpenAI for Codex, Gemini for Antigravity, and Grok. The app icon is a paper receipt folded into an R on charcoal. Its editable [Icon Composer source](../Support/AppIcon.icon) includes the folded paper layer used for the light, dark, and tinted appearances. The receipt outline in the menu bar follows the macOS appearance.
 
 ## Local history
 
