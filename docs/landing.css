@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --ink: #1f1f1f;
+  --paper: #f7f7f4;
+  --rust: #a7441b;
+  --muted: #60615d;
+  --rule: #c8c9c1;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+body { margin: auto; width: min(1180px, 88%); }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 2px solid var(--rust); outline-offset: 5px; }
+.mast, footer, nav, footer div, .download { display: flex; align-items: center; }
+.mast, footer { justify-content: space-between; }
+.mast { height: 79px; border-bottom: 1px solid var(--rule); }
+.wordmark { font-size: 21px; font-weight: 750; letter-spacing: -.085em; }
+nav, footer div { gap: 25px; }
+nav, footer, figcaption, small, .version { font-size: 12px; }
+nav a, footer a { text-decoration: none; }
+nav a:hover, footer a:hover { text-decoration: underline; }
+main {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(30px, 5vw, 78px);
+  align-items: center;
+  padding: clamp(28px, 5vh, 62px) 0;
+}
+.intro { padding: 16px 0; }
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(43px, 4.7vw, 70px);
+  letter-spacing: -.084em;
+  line-height: 1.055;
+  font-weight: 680;
+}
+h1 em { font-style: normal; color: var(--rust); }
+p { max-width: 48ch; margin: 0 0 12px; font-size: clamp(14px, 1.23vw, 17px); line-height: 1.65; }
+.download { flex-wrap: wrap; gap: 19px; margin: 29px 0 12px; }
+.button {
+  display: inline-flex; align-items: center; gap: 13px;
+  padding: 14px 21px; border-radius: 6px;
+  background: var(--ink); color: var(--paper);
+  text-decoration: none; font-weight: 650; font-size: 15px;
+}
+.button:hover { background: #443d35; }
+.button span { font-size: 19px; line-height: 1; }
+small, .version, figcaption, footer { color: var(--muted); }
+figure {
+  margin: 0; position: relative; isolation: isolate;
+  display: grid; justify-items: center; align-content: center;
+  min-height: 350px; padding: 20px 15px 12px;
+  background-image: radial-gradient(#cfcec5 .8px, transparent .9px);
+  background-size: 7px 7px;
+}
+.preview {
+  display: block;
+  width: min(86%, clamp(205px, 37vh, 340px));
+  filter: drop-shadow(0 7px 8px #3b352820);
+  transform: rotate(1deg);
+}
+.paper {
+  display: block; position: relative; overflow: hidden;
+  aspect-ratio: 727 / 1315; background: var(--paper);
+  /* Match the photographed slip's twenty perforations and clip the black capture surround. */
+  --teeth: 5% .8% repeat-x;
+  mask: linear-gradient(#000 0 0) center / 100% 98.5% no-repeat,
+        conic-gradient(from 116.5deg at top, #000 127deg, transparent 0) top / var(--teeth),
+        conic-gradient(from -63.5deg at bottom, #000 127deg, transparent 0) bottom / var(--teeth);
+}
+.paper img {
+  position: absolute; width: 106.6%; height: auto; left: -3.18%; top: -1.9%;
+  clip-path: inset(2.5% 3% 2.5% 3%);
+}
+figcaption { margin-top: 11px; line-height: 1.5; background: var(--paper); padding: 0 5px; }
+figcaption a { text-decoration: none; }
+figcaption a:hover { text-decoration: underline; }
+footer { border-top: 1px dashed var(--rule); min-height: 58px; gap: 16px; }
+@media (max-width: 760px) {
+  body { width: min(90%, 530px); }
+  .mast { height: 63px; }
+  main { grid-template-columns: 1fr; gap: 26px; padding: 32px 0 26px; }
+  .intro { padding: 0; }
+  h1 { font-size: clamp(39px, 8.5vw, 55px); margin-bottom: 19px; }
+  p { font-size: 15px; }
+  .download { margin-top: 23px; }
+  figure { padding-top: 19px; }
+  .preview { width: min(79%, 286px); }
+  footer div { gap: 14px; }
+}
+@media (max-width: 350px) {
+  nav { gap: 14px; }
+  .button { padding-inline: 14px; }
+  small, footer { font-size: 11px; }
+}

@@ -4,7 +4,7 @@
 
 <p align="center">Your day of AI coding work, printed as a receipt from local Claude Code, Codex, Grok, and Antigravity history.</p>
 
-<p align="center"><a href="docs/features.md">All features</a> · <a href="docs/">Docs</a> · <a href="docs/building.md">Build from source</a></p>
+<p align="center"><a href="https://tommyent.github.io/receipts/">Website</a> · <a href="docs/features.md">All features</a> · <a href="docs/">Docs</a> · <a href="docs/building.md">Build from source</a></p>
 
 <a href="docs/screenshots/printed-receipt.jpg"><img src="docs/screenshots/receipt-hero.jpg" alt="A printed receipt made from the app's synthetic demo history, with work grouped by project and source" width="100%"></a>
 
