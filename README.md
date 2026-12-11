@@ -25,6 +25,8 @@ Settings (⌘,) offers Auto, Light, and Dark, and a register sound. The dashboar
 
 Download the Receipts disk image from [Releases](https://github.com/tommyent/receipts/releases/latest), open it, and drag Receipts into Applications.
 
+To update, quit Receipts and replace the copy in Applications with the one from the latest disk image.
+
 macOS 26.0 or later. You can also [build from source](docs/building.md).
 
 ## Docs
