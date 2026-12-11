@@ -1,0 +1,52 @@
+"""Exercise fresh bundle replacement without touching the installed app."""
+import hashlib
+import os
+import json
+import plistlib
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+root = Path(__file__).resolve().parents[1]
+scratch = Path(tempfile.mkdtemp(prefix="bundle-check.", dir=root / ".build"))
+app = scratch / "Receipts.app"
+shutil.copytree(root / "dist/Receipts.app", app, symlinks=True)
+marker = app / "Contents/Resources/stale-check.txt"
+marker.write_text("Synthetic leftover from a previous build.\n")
+binary = app / "Contents/MacOS/Receipts"
+before = hashlib.sha256(binary.read_bytes()).digest()
+
+# A failed compile must leave the existing output usable.
+tools = scratch / "failing-tools"
+tools.mkdir()
+compiler = tools / "swiftc"
+compiler.write_text("#!/bin/sh\nexit 17\n")
+compiler.chmod(0o755)
+failed = subprocess.run(["zsh", "scripts/build.sh", str(app)], cwd=root,
+                        env={**os.environ, "PATH": str(tools) + os.pathsep + os.environ["PATH"]},
+                        capture_output=True, text=True)
+assert failed.returncode != 0 and marker.is_file()
+assert hashlib.sha256(binary.read_bytes()).digest() == before
+
+subprocess.run(["zsh", "scripts/build.sh", str(app)], cwd=root, check=True)
+assert not marker.exists(), "a fresh build must not carry old resources"
+expected = {"register.mp3", "AppIcon.icns", "Assets.car", "LobeHub-LICENSE.txt", "Zstandard-LICENSE.txt"} | {p.name for p in (root / "Support/Icons").glob("*.svg")}
+expected.add("Receipts-LICENSE.txt")
+assert (app / "Contents/Resources/Receipts-LICENSE.txt").read_bytes() == (root / "LICENSE").read_bytes()
+assert (app / "Contents/Resources/LobeHub-LICENSE.txt").read_bytes() == (root / "Support/LobeHub-LICENSE.txt").read_bytes()
+assert (app / "Contents/Resources/Zstandard-LICENSE.txt").read_bytes() == (root / "Sources/zstd/LICENSE").read_bytes()
+assert {p.name for p in (app / "Contents/Resources").iterdir()} == expected
+assert {p.name for p in (app / "Contents/MacOS").iterdir()} == {"Receipts"}
+info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
+assert info["CFBundleIconFile"] == info["CFBundleIconName"] == "AppIcon"
+assets = json.loads(subprocess.check_output(["xcrun", "assetutil", "--info", str(app / "Contents/Resources/Assets.car")]))
+stacks = [a for a in assets if a.get("AssetType") == "IconImageStack" and a.get("Name") == "AppIcon"]
+assert {a["Appearance"] for a in stacks} == {"NSAppearanceNameAqua", "NSAppearanceNameDarkAqua", "ISAppearanceTintable"}
+badge = next(a for a in assets if a.get("AssetType") == "IconGroup" and a.get("Appearance") == "NSAppearanceNameDarkAqua"
+             and any(l.get("Name") == "AppIcon_Assets/04-Badge" for l in a.get("Layers", [])))
+colour_name = badge["Layers"][0]["LayerGradientColorName"]
+colour = next(a["Color components"] for a in assets if a.get("AssetType") == "Color" and a["Name"] == colour_name)
+assert len(colour) == 4 and all(abs(actual - target) < 0.001 for actual, target in zip(colour, [246 / 255, 236 / 255, 217 / 255, 1]))
+subprocess.run(["codesign", "--verify", "--strict", str(app)], check=True)
+print("Bundle checks passed: safe rebuilds, current resources, layered app icon and warm-cream Dark badge.")
